@@ -52,7 +52,7 @@ variable "talos_version" {
 variable "kubernetes_version" {
   type = string
   # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
-  default = "v1.37.3"
+  default = "v1.37.4"
 }
 
 variable "instance_shape" {
