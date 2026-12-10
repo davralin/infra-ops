@@ -41,7 +41,7 @@ spec:
           librespeed:
             image:
               repository: ghcr.io/davralin/librespeed
-              tag: 6.3.1@sha256:51b13e3adb277cd76eb390d2c288caeb36bbe5f91570827e04f51d40521271f5
+              tag: 6.3.2@sha256:3d5f8fbe913454cd1873ad99bc856c1b0af2519f1f96afc2509e8575de219981
             env:
               MODE: standalone
             probes:
