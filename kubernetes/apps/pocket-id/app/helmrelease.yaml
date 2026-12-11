@@ -36,6 +36,7 @@ spec:
           type: RuntimeDefault
     controllers:
       pocket-id:
+        strategy: Recreate
         containers:
           pocket-id:
             image:
@@ -86,7 +87,7 @@ spec:
                   initialDelaySeconds: 5
                   periodSeconds: 5
                   timeoutSeconds: 5
-                  failureThreshold: 30
+                  failureThreshold: 120
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -111,6 +112,11 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /app/data
+      cache:
+        enabled: true
+        type: emptyDir
+        globalMounts:
+          - path: /app/cache
       tmp:
         enabled: true
         type: emptyDir
@@ -164,6 +170,13 @@ spec:
                     rules:
                       dns:
                         - matchPattern: "*"
+              # TEMP: remove after Pocket ID v3's first-start migration succeeds.
+              - toEntities:
+                  - world
+                toPorts:
+                  - ports:
+                      - port: "443"
+                        protocol: TCP
       db-egress:
         manifest:
           apiVersion: cilium.io/v2
