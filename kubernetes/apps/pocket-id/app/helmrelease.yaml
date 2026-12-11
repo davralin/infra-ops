@@ -87,7 +87,7 @@ spec:
                   initialDelaySeconds: 5
                   periodSeconds: 5
                   timeoutSeconds: 5
-                  failureThreshold: 120
+                  failureThreshold: 30
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
@@ -170,13 +170,6 @@ spec:
                     rules:
                       dns:
                         - matchPattern: "*"
-              # TEMP: remove after Pocket ID v3's first-start migration succeeds.
-              - toEntities:
-                  - world
-                toPorts:
-                  - ports:
-                      - port: "443"
-                        protocol: TCP
       db-egress:
         manifest:
           apiVersion: cilium.io/v2
