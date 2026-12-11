@@ -41,7 +41,7 @@ spec:
           pocket-id:
             image:
               repository: ghcr.io/pocket-id/pocket-id
-              tag: v2.19.3@sha256:1b5b2c9579af31e0186635fa9aebafc99687bfa23a328ac5785690691bf6ac39
+              tag: v3.0.0@sha256:1245337d448f53626d7dad60babd8971360ffc1feef7950a49664b6ba69d7002
             env:
               ENCRYPTION_KEY:
                 valueFrom:
