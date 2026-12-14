@@ -40,7 +40,7 @@ spec:
           healthchecks:
             image:
               repository: docker.io/healthchecks/healthchecks
-              tag: v5.0@sha256:ba6276c008de510930749f61646ba21f52413c211248297eb4896e4b0d1a8d2e
+              tag: v5.1@sha256:b9bbb91f605a57715808cb0c356e7e426727cd0223cc4138d1d2ef07b073f09b
             env:
               ALLOWED_HOSTS: "health.${SECRET_DEFAULT_DOMAIN}"
               SITE_ROOT: "https://health.${SECRET_DEFAULT_DOMAIN}"
