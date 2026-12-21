@@ -49,6 +49,19 @@
       automerge: false,
     },
     {
+      description: 'Require manual approval for Talos and Kubernetes minor upgrades',
+      matchPackageNames: [
+        'siderolabs/talos',
+        'ghcr.io/siderolabs/kubelet',
+      ],
+      matchUpdateTypes: [
+        'major',
+        'minor',
+      ],
+      dependencyDashboardApproval: true,
+      automerge: false,
+    },
+    {
       matchDatasources: [
         'docker',
       ],
