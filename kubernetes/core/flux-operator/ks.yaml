@@ -6,6 +6,8 @@ metadata:
   namespace: flux-system
 spec:
   interval: 1h
+  dependsOn:
+    - name: prometheus-operator-crds
   path: ./kubernetes/core/flux-operator/app
   prune: true
   sourceRef:

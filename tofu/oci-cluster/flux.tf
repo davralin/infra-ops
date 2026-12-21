@@ -12,6 +12,11 @@ resource "helm_release" "flux_operator" {
   version          = local.flux_operator_version
   wait             = true
   timeout          = 300
+  values = [yamlencode({
+    serviceMonitor = {
+      create = false
+    }
+  })]
 
   depends_on = [helm_release.cilium]
 }

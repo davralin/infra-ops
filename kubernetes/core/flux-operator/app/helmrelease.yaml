@@ -23,6 +23,8 @@ spec:
     remediation:
       retries: 5
   values:
+    serviceMonitor:
+      create: false
     resources:
       limits:
         cpu: 500m
