@@ -210,6 +210,19 @@
   ],
   customManagers: [
     {
+      description: 'Process CloudNativePG PostgreSQL versions',
+      customType: 'regex',
+      managerFilePatterns: [
+        '/^kubernetes/.+\\.ya?ml$/',
+      ],
+      matchStrings: [
+        '(?<indentation>\\s*)imageName: (?<depName>ghcr\\.io/cloudnative-pg/postgresql):(?<currentValue>\\d+[^\\s@]*)(?:@(?<currentDigest>sha256:[a-f0-9]+))?',
+      ],
+      autoReplaceStringTemplate: '{{{indentation}}}imageName: {{{depName}}}:{{{newValue}}}{{#if newDigest}}@{{{newDigest}}}{{/if}}',
+      datasourceTemplate: 'docker',
+      versioningTemplate: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)-(?<compatibility>.+)$',
+    },
+    {
       description: 'Annotated versions in tofu and Kubernetes manifests',
       customType: 'regex',
       managerFilePatterns: [
