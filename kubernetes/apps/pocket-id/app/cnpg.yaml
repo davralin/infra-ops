@@ -1,4 +1,28 @@
 ---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: pocket-id-postgres
+  namespace: pocket-id
+spec:
+  retentionPolicy: 7d
+  configuration:
+    destinationPath: s3://${SECRET_S3_VOLSYNC_BUCKET}/postgresql-${CLUSTER_NAME}
+    endpointURL: https://${SECRET_S3_VOLSYNC_HOST}
+    s3Credentials:
+      accessKeyId:
+        name: pocket-id-postgres
+        key: s3-access-key
+      secretAccessKey:
+        name: pocket-id-postgres
+        key: s3-secret-key
+      region:
+        name: pocket-id-postgres
+        key: region
+    wal:
+      compression: bzip2
+      maxParallel: 4
+---
 apiVersion: postgresql.cnpg.io/v1
 kind: Cluster
 metadata:
@@ -31,25 +55,19 @@ spec:
       value: when_required
     - name: AWS_RESPONSE_CHECKSUM_VALIDATION
       value: when_required
-  backup:
-    retentionPolicy: 7d
-    barmanObjectStore:
-      destinationPath: s3://${SECRET_S3_VOLSYNC_BUCKET}/postgresql-${CLUSTER_NAME}
-      endpointURL: https://${SECRET_S3_VOLSYNC_HOST}
-      serverName: pocket-id-postgres
-      s3Credentials:
-        accessKeyId:
-          name: pocket-id-postgres
-          key: s3-access-key
-        secretAccessKey:
-          name: pocket-id-postgres
-          key: s3-secret-key
-        region:
-          name: pocket-id-postgres
-          key: region
-      wal:
-        compression: bzip2
-        maxParallel: 4
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: pocket-id-postgres
+        serverName: pocket-id-postgres
+  externalClusters:
+    - name: pocket-id-postgres
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: pocket-id-postgres
+          serverName: pocket-id-postgres
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
@@ -60,6 +78,9 @@ spec:
   schedule: "0 37 01 * * *"
   immediate: true
   backupOwnerReference: self
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
   cluster:
     name: pocket-id-postgres
 ---
