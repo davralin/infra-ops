@@ -28,6 +28,7 @@ spec:
   dependsOn:
     - name: cilium
     - name: cloudnative-pg
+    - name: cloudnative-pg-catalog
     - name: plugin-barman-cloud
     - name: prometheus-operator-crds
     - name: volsync
