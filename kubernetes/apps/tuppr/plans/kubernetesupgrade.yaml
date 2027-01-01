@@ -9,8 +9,8 @@ spec:
     version: v1.38.0
   maintenance:
     windows:
-      - start: "13 5 * * 1-5"
-        duration: "2h"
+      - start: "15 6 * * 1-5"
+        duration: "1h"
         timezone: "${TIMEZONE}"
   healthChecks:
     - apiVersion: v1

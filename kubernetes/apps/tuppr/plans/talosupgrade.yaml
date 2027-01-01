@@ -13,7 +13,7 @@ spec:
   maintenance:
     windows:
       - start: "13 5 * * 1-5"
-        duration: "2h"
+        duration: "1h"
         timezone: "${TIMEZONE}"
   healthChecks:
     - apiVersion: v1
